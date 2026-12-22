@@ -39,6 +39,36 @@ The hardest part of an autonomous browser agent isn't clicking buttons — it's 
 3. **Autonomous Backoff Instead of Spam:** When sellers went offline at `11:51 PM`, the agent self-scheduled a single morning follow-up (`9:21 AM`) instead of polling or spamming.
 4. **Explicit `"Wait If Nothing Is Good"` Condition:** Prevents goal-oriented agents from relaxing quality constraints just to satisfy task completion.
 
+## Repository Structure
+
+```text
+overnight-negotiator-agent/
+├── prompts/
+│   ├── coordinator_goal.md      # Overnight /goal brief + "wait if nothing is good" rule
+│   ├── vision_audit.md          # Multimodal photo-vs-title mismatch audit prompt
+│   └── seller_checklist.md      # Mandatory spec verification & polite counter rules
+├── src/overnight_negotiator/
+│   ├── models.py                # Typed listing, vision audit, spec & decision models
+│   ├── guardrails.py            # Deterministic policy gate (hard payment block, spec & vision checks)
+│   ├── pricing.py               # Comp-anchored opening offers & midpoint counter-offer math
+│   ├── backoff.py               # Quiet-hours anti-spam scheduler (23:51 -> 09:20)
+│   └── shortlist.py             # Morning Buy / Counter / Skip shortlist renderer
+├── examples/
+│   └── sample_run.py            # Replays the 4 anonymized overnight scenarios end-to-end
+├── tests/
+│   └── test_guardrails.py       # Unit tests for every guardrail & pricing edge case
+└── GUARDRAILS.md                # Design rationale behind the 4 non-negotiable boundaries
+```
+
+## Quickstart (Zero External Dependencies)
+
+Requires Python 3.10+. Run the anonymized overnight replay and guardrail test suite locally:
+
+```bash
+python examples/sample_run.py
+python -m unittest discover -s tests -v
+```
+
 ## Privacy & Redaction Note
 
 All seller names, avatars, phone numbers, personal neighborhoods, and business logos from the original run were permanently stripped and redacted and were never committed to this repository.
