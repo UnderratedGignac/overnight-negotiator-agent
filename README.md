@@ -2,7 +2,7 @@
 
 An autonomous AI browser agent workflow that searches local marketplaces overnight, audits listing photos with multimodal vision, benchmarks live local prices, runs a mandatory hardware-verification checklist with sellers, negotiates cash-on-inspection offers, schedules its own anti-spam follow-up timers, and produces a morning shortlist — while keeping **payment strictly human-only**.
 
-> **Demo Video:** Drag and drop `v6-voiced-agent-demo.mp4` here when editing on GitHub to embed the 50-second voiced walkthrough natively.
+> **Watch the 50-second voiced demo:** [YouTube Shorts Demo (`$950 → $800`, `$160 → $125`, `96.3%` battery check)](https://youtube.com/shorts/J7OadFsA91M)
 
 ## Architecture
 
