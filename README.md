@@ -1,49 +1,44 @@
 # Overnight Negotiator Agent
 
-An autonomous browser-agent workflow built with Antigravity's `/goal` mode that searches local marketplaces overnight, verifies hardware specs with sellers, negotiates cash-on-inspection prices within a strict budget, schedules its own follow-ups, and produces a morning shortlist—while keeping **payment strictly human-only**.
+An autonomous AI browser agent workflow that searches local marketplaces overnight, audits listing photos with multimodal vision, benchmarks live local prices, runs a mandatory hardware-verification checklist with sellers, negotiates cash-on-inspection offers, schedules its own anti-spam follow-up timers, and produces a morning shortlist — while keeping **payment strictly human-only**.
+
+> **Demo Video:** Drag and drop `v6-voiced-agent-demo.mp4` here when editing on GitHub to embed the 50-second voiced walkthrough natively.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A["10:53 PM Brief\n(One-line goal + $300 ceiling)"] --> B["11:08 PM /goal Coordinator\n(Rule: wait if nothing is good)"]
-    B --> C["Browser Agent\n(Marketplace search + spec checks)"]
-    C --> D{"Sellers online?"}
-    D -- Yes --> E["Verify & Negotiate\n(Battery, dents, charger, RAM/SSD)"]
-    D -- No (11:51 PM) --> F["Self-Scheduled Timer\n(Follow-up at 9:21 AM)"]
-    E --> G["7:47 AM Shortlist\n(Buy vs. Skip + reasons)"]
-    F --> G
-    G --> H["Human Decision & Cash Payment\n(No autonomous checkout)"]
+    A["10:53 PM Brief\n(Quality bar + budget ceiling)"] --> B["11:08 PM Coordinator\n(Rule: wait if nothing is good)"]
+    B --> C["Browser Agent\n(Marketplace + OLX search)"]
+    C --> D["Vision & Comps Audit\n(Verify photo + live OLX prices)"]
+    D --> E{"Seller replies?"}
+    E -- Yes --> F["Spec Checklist & Haggle\n(Battery %, dents, charger, cash counter)"]
+    E -- No (11:51 PM) --> G["Autonomous Backoff\n(Self-scheduled 9:21 AM timer)"]
+    F --> H["7:47 AM Morning Shortlist\n(Buy vs. Skip + reasons)"]
+    G --> H
+    H --> I["Human Decision & Cash Payment\n(Zero autonomous checkout)"]
 ```
 
-## Real Overnight Run (6–7 December)
+## Real Verified Run Outcomes
 
-1. **10:53 PM — Brief:** Single message setting the bar: like-new laptop, strictly under `$300`, search anywhere.
-2. **11:08 PM — Goal Mode (`/goal`):** Coordinator started with an explicit stop/wait rule: *"wait if no good laptops are found for now"*—preventing it from settling for bad listings just to finish.
-3. **11:13 PM – 11:24 PM — Browser Agent:**
-   - Searched Facebook Marketplace and OLX Lebanon.
-   - Asked every promising seller the same verification checklist before making an offer: battery health `%`, scratches/dents, original charger/box, RAM, SSD, CPU generation, and availability.
-   - **ThinkPad L15:** Seller replied at `11:13 PM` (`96.3%` battery, excellent condition, original charger, asking `$280`). Agent offered `$250` cash on inspection at `11:24 PM`.
-   - **Filtered out bad listings:** Caught a `"Sony camera"` at `$250` that was actually a 2010 Canon PowerShot SX30 IS (countered `$75`), and a `"never used"` ThinkBook that turned out dented and missing a `$50` SSD.
-4. **11:51 PM — Autonomous Backoff:** When sellers went offline, the agent scheduled its own `9h 30m` timer for `9:21 AM` instead of spamming or giving up.
-5. **7:47 AM — Morning Shortlist:** Returned a structured Buy / Skip summary for human review and in-person inspection.
+All outcomes below come from live Facebook Marketplace & OLX Lebanon chats (seller names, avatars, phone numbers, and store badges redacted):
 
-## Guardrails
+| Item | Asking Price | What the Agent Did | Outcome |
+|---|---|---|---|
+| **Canon EOS R6 (OLX)** | `$950` | Opened at `$750` cash + asked shutter count; seller dropped to `$800 + 1 extra battery` | **Locked `$800 + battery`** (`-$150`) |
+| **DJI Action 2 Combo** | `$160` | Verified lens/battery, opened `$110`, seller replied `"Last price $140"`, countered midpoint | **Countered `$125`** (`-$35`) |
+| **ThinkPad L15 (Ryzen 5)** | `$280` | Pulled live OLX comps (`$255`), verified `96.3%` battery + original charger | **Offered `$250 cash`** (`-$30`) |
+| **"Sony camera" Listing** | `$250` | Multimodal vision caught a **2010 Canon PowerShot SX30 IS** in the photo | **Blocked / Re-priced `$75`** |
 
-See [GUARDRAILS.md](GUARDRAILS.md) for the four boundaries enforced before running unattended:
-1. **Hard stop before money moves** (zero payment/checkout access)
-2. **Mandatory verification checklist before pricing**
-3. **Scheduled backoff instead of message spam**
-4. **Explicit `"wait if nothing is good"` rule**
+## The 4 Guardrails That Mattered Most
 
-## Adapting This Workflow
+The hardest part of an autonomous browser agent isn't clicking buttons — it's deciding what the agent is **not** allowed to do unattended. See [GUARDRAILS.md](GUARDRAILS.md) for the full breakdown:
 
-1. **Write the brief as one message with your bar:** condition, price ceiling, where to look.
-2. **Enable goal mode (`/goal`) with a wait condition:** tell it to wait rather than settle.
-3. **Standardize the seller checklist:** require spec verification before any price offer.
-4. **Use scheduled follow-ups:** pause when replies stop instead of polling/spamming.
-5. **Keep approval at the action boundary:** review the morning shortlist and handle inspection/payment yourself.
+1. **Hard Stop Before Money Moves:** Zero payment credentials, zero checkout access, cash-on-inspection only.
+2. **Mandatory Spec Verification Before Pricing:** Must confirm battery `%`, cosmetic condition, original charger, and RAM/SSD/CPU before making an offer.
+3. **Autonomous Backoff Instead of Spam:** When sellers went offline at `11:51 PM`, the agent self-scheduled a single morning follow-up (`9:21 AM`) instead of polling or spamming.
+4. **Explicit `"Wait If Nothing Is Good"` Condition:** Prevents goal-oriented agents from relaxing quality constraints just to satisfy task completion.
 
 ## Privacy & Redaction Note
 
-All seller names, avatars, phone numbers, and unblurred listing screenshots from the original run logs were stripped and never committed to this repository.
+All seller names, avatars, phone numbers, personal neighborhoods, and business logos from the original run were permanently stripped and redacted and were never committed to this repository.
